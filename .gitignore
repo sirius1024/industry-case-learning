@@ -1,0 +1,14 @@
+# Deny by default. Only reviewed, generic documentation is allowed.
+*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/PRIVACY.md
+!/references/
+!/references/research-protocol.md
+!/references/partner-and-entry.md
+!/references/investment-gates.md
+!/assets/
+!/assets/review-kit.md
+!/examples/
+!/examples/synthetic-case.md
