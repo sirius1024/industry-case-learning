@@ -10,13 +10,13 @@
 
 本技能的入口是根目录的 [`SKILL.md`](<SKILL.md>)，带 `name` 和 `description` 的 YAML frontmatter，其余内容按相对路径按需读取。下面三种主流工具的加载方式按各自官方文档核对过，文末附了原文链接；其它工具见 1.4。
 
-| 工具 | 放到哪里 | 怎么触发 | 装完怎么验 |
+| 工具 | 怎么装 | 怎么触发 | 装完怎么验 |
 |---|---|---|---|
-| **OpenClaw** | `openclaw skills install ./industry-case-learning` | 新会话描述任务，由 `description` 匹配 | `openclaw skills` 能看到条目 |
-| **Claude Code** | `~/.claude/skills/industry-case-learning/`（个人）或 `.claude/skills/industry-case-learning/`（项目） | 自动匹配，或直接敲 `/industry-case-learning` | `claude plugin validate ~/.claude/skills` 无报错 |
-| **Codex** | `~/.codex/skills/industry-case-learning/`（用户级）或 `.codex/skills/industry-case-learning/`（仓库级） | 官方示例用 `$industry-case-learning` 点名，也可由描述匹配 | 会话里说“列出可用技能”看是否出现 |
+| **OpenClaw** | `openclaw skills install git:sirius1024/industry-case-learning` | 新会话描述任务，由 `description` 匹配 | `openclaw skills list` 能看到条目 |
+| **Claude Code** | 复制到 `~/.claude/skills/industry-case-learning/`（个人）或项目的 `.claude/skills/` | 自动匹配，或直接敲 `/industry-case-learning` | `claude plugin validate ~/.claude/skills` 无报错 |
+| **Codex** | 复制到 `~/.codex/skills/industry-case-learning/`（用户级）或 `.codex/skills/`、`.agents/skills/`（仓库级） | 官方示例用 `$名称` 形式点名，也可由描述匹配 | 会话里让它列出可用技能，看是否出现 |
 
-先克隆到本地，后面三个工具都用这份目录：
+OpenClaw 直接读 Git 仓库，不用先克隆。Claude Code 和 Codex 是本地目录加载，需要先把仓库克隆下来：
 
 ```bash
 gh repo clone sirius1024/industry-case-learning
@@ -24,35 +24,39 @@ gh repo clone sirius1024/industry-case-learning
 
 ### 1.1 OpenClaw
 
-```bash
-# 本地目录安装。官方要求源目录根部存在 SKILL.md
-openclaw skills install ./industry-case-learning
+公开仓库用 `git:` 前缀安装，官方写法是 `git:owner/repo`：
 
-# 查看已装、校验、更新
-openclaw skills
+```bash
+openclaw skills install git:sirius1024/industry-case-learning
 ```
 
-安装名默认取自 `SKILL.md` 里的 `name`；与本机已有技能重名时，官方支持用 `--as` 覆盖。安装后开新会话，直接描述任务即可，例如“用 industry-case-learning 复盘这个案例”。
+- 默认装进当前 agent 工作区的 `skills/` 目录；加 `--global` 装到共享管理目录。
+- 官方要求源仓库根部有可加载的 `SKILL.md`，且 frontmatter 带 `description`——本仓库满足。
+- 安装名取自 frontmatter 的 `name`；重名时用 `--as <slug>` 覆盖。
+- 查看与自检：`openclaw skills list`、`openclaw skills info industry-case-learning`。
+- **升级要重装**：`git:` 装进来的是非受管技能，`openclaw skills update` 只覆盖 ClawHub 托管的安装，所以拉新版本用 `openclaw skills install git:sirius1024/industry-case-learning --force`。
+
+如果本机已经克隆过仓库，也可以从本地目录装，效果相同：`openclaw skills install ./industry-case-learning`。
 
 参考：<https://docs.openclaw.ai/cli/skills>
 
 ### 1.2 Claude Code
 
-个人级（本机所有项目可用）：
+先按上面的命令克隆，然后在**克隆目录的上一级**执行下面的复制命令。个人级（本机所有项目可用）：
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -R industry-case-learning ~/.claude/skills/industry-case-learning
 ```
 
-项目级（跟着仓库走，团队共享）：
+项目级（跟着你自己的项目仓库走，团队共享）——在**你的项目根目录**执行，把 `/path/to` 换成克隆位置：
 
 ```bash
 mkdir -p .claude/skills
-cp -R industry-case-learning .claude/skills/industry-case-learning
+cp -R /path/to/industry-case-learning .claude/skills/industry-case-learning
 ```
 
-目录名会成为命令名，所以调用是 `/industry-case-learning`。也可以不点名，让 Claude 按 `description` 自己判断是否加载。校验整个技能目录：
+目录名会成为命令名，所以调用是 `/industry-case-learning`。也可以不点名，让 Claude 按 `description` 自己判断是否加载。校验技能目录：
 
 ```bash
 claude plugin validate ~/.claude/skills
@@ -64,19 +68,23 @@ claude plugin validate ~/.claude/skills
 
 ### 1.3 Codex
 
+用户级（最稳，推荐先用这个）。在**克隆目录的上一级**执行：
+
 ```bash
-# 用户级
 mkdir -p ~/.codex/skills
 cp -R industry-case-learning ~/.codex/skills/industry-case-learning
 ```
 
+仓库级（跟着你自己的代码库走）——在**你的项目根目录**执行：
+
 ```bash
-# 仓库级（跟随代码库）
-mkdir -p .codex/skills
-cp -R industry-case-learning .codex/skills/industry-case-learning
+mkdir -p .agents/skills
+cp -R /path/to/industry-case-learning .agents/skills/industry-case-learning
 ```
 
-Codex 先看到 `name` 和 `description`，判断相关后才加载 `SKILL.md` 正文，因此**描述写得准不准，直接决定它会不会被调用**。官方示例用 `$skill-name` 形式点名；具体可用语法以你所用版本为准。
+仓库级目录在不同版本里出现过 `.codex/skills/` 和 `.agents/skills/` 两种写法，本仓库源码里能看到后者。不确定就先放用户级 `~/.codex/skills/`，那条最稳。
+
+Codex 先看到 `name` 和 `description`，判断相关后才加载 `SKILL.md` 正文，因此**描述准不准，直接决定它会不会被调用**。官方示例用 `$名称` 形式点名；具体语法以你所用版本为准。
 
 参考：<https://developers.openai.com/codex/skills>
 
@@ -189,7 +197,7 @@ Codex 先看到 `name` 和 `description`，判断相关后才加载 `SKILL.md` �
 | 触发了但读不到参考文件 | 只复制了 `SKILL.md` | 整个目录一起放，保持 `references/`、`assets/`、`examples/` 结构 |
 | 输出很泛，像行业报告 | 提示词没给边界，或没给观察单位 | 补“哪笔预算、哪个工作包、几个备选”，并要求它列证据缺口 |
 | 编了金额、胜率、日期 | 没授权它填未知 | 明确“未知保留为未知”，见 3.2 |
-| 想让团队统一用 | 每人手工复制容易版本不一致 | 用项目级安装（`.claude/skills/`、`.codex/skills/`）随仓库提交 |
+| 想让团队统一用 | 每人手工复制容易版本不一致 | 用项目级安装（`.claude/skills/`、`.agents/skills/`）随仓库提交 |
 
 ---
 
