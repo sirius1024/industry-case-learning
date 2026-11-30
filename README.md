@@ -239,10 +239,13 @@ Codex 先看到 `name` 和 `description`，判断相关后才加载 `SKILL.md` �
 | [`assets/review-kit.md`](<assets/review-kit.md>) | 委托、证据账、行动表、会上反问 |
 | [`PRIVACY.md`](<PRIVACY.md>) | 输入权限、去标识、发布前自查 |
 | [`CHANGELOG.md`](<CHANGELOG.md>) | 版本记录 |
+| [`LICENSE`](<LICENSE>) | Apache License 2.0 |
 | [`.gitignore`](<.gitignore>) | 默认忽略，只放行已审文件 |
 
 ---
 
 ## 十、许可
 
-暂未附加再分发或商业使用许可。公开可见不等于授权，需要另行确认。
+采用 [Apache License 2.0](<LICENSE>)。
+
+可以商用、修改、再分发，但须保留版权与许可声明，并遵守许可证中的专利和商标条款。本仓库未附 `NOTICE` 文件；如果分发时新增了需要声明的内容，请按许可证要求补充。

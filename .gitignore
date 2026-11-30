@@ -1,6 +1,7 @@
 # Deny by default. Only reviewed, generic documentation is allowed.
 *
 !/.gitignore
+!/LICENSE
 !/README.md
 !/CHANGELOG.md
 !/SKILL.md
