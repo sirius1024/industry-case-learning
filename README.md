@@ -1,48 +1,52 @@
 # industry-case-learning
 
-企业业务案例复盘与资源决策的 Agent Skill。把一个成功案例或一个销售机会转成可核查的结论：值不值得投入、以什么角色进入、什么条件下停止。
+An Agent Skill for reviewing enterprise business cases and deciding where to put resources. It turns a success story or a sales opportunity into a checkable conclusion: whether to invest, in what role to enter, and under what conditions to stop.
 
-Apache-2.0 · 适用于 Claude Code、OpenClaw、Codex 等 70 余种 agent
+Apache-2.0 · Works with Claude Code, OpenClaw, Codex and 70+ other agents
 
-## 安装
+**中文文档:** [README.zh-CN.md](README.zh-CN.md)
 
-一条命令：
+> The skill's instructions and reference files are written in Chinese. The prompts below are translated for convenience; the skill reads Chinese prompts best.
+
+## Install
+
+One command:
 
 ```bash
 npx skills add sirius1024/industry-case-learning
 ```
 
-需要 Node.js 22.20 或以上。默认安装到当前项目，加 `-g` 安装到全局：
+Requires Node.js 22.20 or later. Installs into the current project by default. Add `-g` for a user-level install:
 
 ```bash
 npx skills add sirius1024/industry-case-learning -g
 ```
 
-指定 agent：
+Target a specific agent:
 
 ```bash
 npx skills add sirius1024/industry-case-learning -a claude-code
 npx skills add sirius1024/industry-case-learning -a openclaw
 ```
 
-安装后查看与升级：
+List and update:
 
 ```bash
 npx skills list
 npx skills update
 ```
 
-## 手动安装
+## Manual install
 
-无网络环境或不想安装 Node 时，技能就是一个以 `SKILL.md` 为入口的文件夹，复制到对应目录即可。项目内安装只对当前仓库生效，全局安装对本机所有项目生效。
+Without network access or Node, a skill is just a folder with `SKILL.md` at its root. Copy the whole directory. Project-level installs apply to one repository; global installs apply to every project on the machine.
 
-| Agent | 项目内 | 全局 |
+| Agent | Project | Global |
 |---|---|---|
 | Claude Code | `.claude/skills/industry-case-learning/` | `~/.claude/skills/industry-case-learning/` |
 | OpenClaw | `skills/industry-case-learning/` | `~/.openclaw/skills/industry-case-learning/` |
-| Codex、Cline、Warp、Zed 等 | `.agents/skills/industry-case-learning/` | `~/.agents/skills/industry-case-learning/` |
+| Codex, Cline, Warp, Zed and others | `.agents/skills/industry-case-learning/` | `~/.agents/skills/industry-case-learning/` |
 
-以全局安装到 Claude Code 为例：
+Global install for Claude Code:
 
 ```bash
 git clone https://github.com/sirius1024/industry-case-learning
@@ -51,144 +55,145 @@ cp -R industry-case-learning ~/.claude/skills/
 ls ~/.claude/skills/industry-case-learning/SKILL.md
 ```
 
-OpenClaw 也可以用它自带的命令安装：
+OpenClaw users can also install with its own CLI:
 
 ```bash
 openclaw skills install git:sirius1024/industry-case-learning
 ```
 
-复制时必须整个目录。只放置 `SKILL.md` 会缺失 `references/` 下的方法文件，技能仍会加载，但分析流程不完整。
+Copy the entire directory. Placing only `SKILL.md` drops everything under `references/`: the skill still loads, but the analysis procedure is incomplete.
 
-## 工作方式
+## How it works
 
-技能被激活后按固定顺序推进，不做行业综述，不写成功故事。
+Once active, the skill follows a fixed sequence. It does not write industry overviews or success stories.
 
-1. **确定要决定的资源**：由谁、在什么时点、在哪些选项之间分配什么。没有取舍的题目退回重写。
-2. **固定观察单位**：一笔预算、一个工作包，还是一个组织。项目总投资不计作供应方收入。
-3. **建立证据账**：每条主张标注为记录、陈述、假设、未知或演练，并附来源、时点与披露权限。
-4. **冻结决策时点**：只看当时可得材料，还原备选方案、放弃项与后续观察。
-5. **从下一次购买倒推**：谁下单、谁改配置、谁定义验收，按同一工作包分别计算客户、伙伴、本方三本账。
-6. **判断可迁移性**：写成"在什么条件下做什么动作、改变了谁的什么选择、本方缺哪个前提、如何有限验证"。
+1. **Name the resource decision.** Who allocates what, at which review point, between which options. A question without a trade-off gets sent back for rewriting.
+2. **Fix the unit of observation.** One budget line, one work package, or one organisation. Total project value is never counted as supplier revenue.
+3. **Build an evidence ledger.** Every claim is tagged as record, statement, assumption, unknown or exercise, with source, date and disclosure scope.
+4. **Freeze the decision point.** Use only what was available then; reconstruct alternatives, what was given up, and what was observed afterwards.
+5. **Work back from the next purchase.** Who orders, who changes the configuration, who defines acceptance; then run three separate accounts for customer, partner and own side on the same work package.
+6. **Judge transferability.** Write it as: under what conditions, which action, whose choice it changed, which precondition is missing, and how to verify cheaply.
 
-输出为管理摘要加可追溯底稿。四项资源建议分开给：案例传播、下一次机会投入、产品化、组织编制。
+Output is a management summary plus a traceable working file. Four resource recommendations are given separately: case marketing, next opportunity, productisation, and standing organisation.
 
-分析强制两轮：第一轮暴露空白格，第二轮做红队并按判断动作推进一步，写明改判或维持。未经第二轮不交付。
+Analysis runs in two mandatory passes. The first pass only surfaces blanks and gaps and is not a deliverable. The second runs a red team and must state either a reversal or a reasoned hold. One-pass output is rejected.
 
-## 使用
+## Usage
 
-### 安装后验证
+### Verify the install
 
-使用仓库内的虚构示例确认加载成功，全程不涉及实际资料：
-
-```text
-用 industry-case-learning，只使用 examples/synthetic-case.md 里的虚构材料。
-不要联网，不要读取该目录以外的文件，不要联系任何人。
-
-先说明你实际读到了哪些文件，再回答：
-1. 现有证据支持到什么程度，哪些还只是陈述或未知；
-2. 最大的竞争性解释是什么；
-3. 下一步最小验证动作是什么，谁批准，什么条件停止。
-
-所有结论都标为演练，不得写成真实项目承诺。
-```
-
-正常输出会区分记录、陈述、假设、未知与演练，并明确指出证据缺口。若直接给出完整建议而无缺口说明，说明技能未正确加载。
-
-### 案例复盘
+Use the bundled fictional example. No real material is involved:
 
 ```text
-用 industry-case-learning 做一次案例复盘。
+Use industry-case-learning with only the fictional material in examples/synthetic-case.md.
+Do not browse the web, do not read files outside that directory, do not contact anyone.
 
-要决定的事：【下次资源评审前，决定是否照搬对手做法】
-研究对象：【对手在哪个客户、哪一年做的选择】
-本方位置：【总包方／分包方／设备方／软件方】
-观察单位：【某客户的一笔预算、一个工作包】
-允许使用的材料：【仅公开可查资料，或我提供的经授权材料】
+State which files you actually read, then answer:
+1. How far does the evidence go, and which parts are still statements or unknown;
+2. What is the strongest competing explanation;
+3. What is the smallest next verification step, who approves it, and what condition stops it.
 
-要求：
-1. 把关键决策还原成卡片：当时知道什么、谁拍板、几个备选、放弃什么；
-2. 分清记录、陈述、假设、未知；找不到反证就写明缺口，不假装已排除幸存者偏差；
-3. 结论分三类：可学、需换实现方式、不应照搬，每条注明前提条件；
-4. 给出验证计划：负责人角色、批准人、上限、验收、停止条件。
+Label every conclusion as an exercise. Do not turn it into a real commitment.
 ```
 
-### 机会评估
+A correct response separates record, statement, assumption, unknown and exercise, and names the evidence gaps. A complete recommendation with no gaps means the skill did not load properly.
+
+### Case review
 
 ```text
-用 industry-case-learning 评估一个机会是否值得投入售前资源。
+Run a case review with industry-case-learning.
 
-机会：【客户、预算、工作包】
-伙伴情况：【谁有配置选择权，是否同时服务其他供应商】
-本方位置：【可供货、可实施，或仅能陪标】
-已知差异：【价格、兼容、交付能力，分别差多少，口径是什么】
+Decision to make: [before the next resource review, decide whether to copy the competitor's approach]
+Subject: [which customer, which year, which choice]
+Our position: [prime contractor / subcontractor / equipment vendor / software vendor]
+Unit of observation: [one budget line at one customer, one work package]
+Allowed material: [public sources only, or material I provide with authorisation]
 
-要求：
-1. 只计算该工作包的三本账：客户、伙伴、本方，统一服务范围与期间；
-2. 不确定的数字留空，改算临界条件：至少需要改善多少，伙伴才可能更换选型；
-3. 列出至少三种竞争性解释，并说明哪种观察可以区分；
-4. 给出投入或不投入的判断，不投入时说明资源转往何处。
+Requirements:
+1. Reconstruct key decisions as cards: what was known, who decided, which alternatives, what was given up;
+2. Separate record, statement, assumption and unknown; if no counter-evidence exists, state the gap rather than claiming survivorship bias is excluded;
+3. Classify conclusions as transferable, needs a different implementation, or not transferable, each with its preconditions;
+4. Provide a verification plan: role owner, approver, ceiling, acceptance, stop condition.
 ```
 
-更多模板见 `assets/review-kit.md`，含组织投入评估与复盘会用法。
+### Opportunity assessment
 
-## 仓库内容
+```text
+Use industry-case-learning to judge whether an opportunity deserves presales resource.
+
+Opportunity: [customer, budget, work package]
+Partner situation: [who controls configuration, whether they also work with others]
+Our position: [can supply, can implement, or only making up the numbers]
+Known differences: [price, compatibility, delivery capability, each with definitions]
+
+Requirements:
+1. Run three accounts on this one work package only: customer, partner, own side, over the same scope and period;
+2. Leave uncertain figures blank and solve for the critical threshold instead: how much improvement would make the partner switch;
+3. List at least three competing explanations and one observation that distinguishes each;
+4. State invest or do not invest, and if not, where the resource goes instead.
+```
+
+More templates, including standing-organisation assessment and review-meeting formats, are in `assets/review-kit.md`.
+
+## Repository contents
 
 ```text
 industry-case-learning/
-├── SKILL.md                          技能入口：深度档位、证据标签、分析流程、否决检查
-├── README.md
+├── SKILL.md                          entry point: depth tiers, evidence tags, procedure, veto checks
+├── README.md                         this file
+├── README.zh-CN.md                   Chinese documentation
 ├── references/
-│   ├── deal-mechanics.md             采购路径与法定条件、购买中心、控标边界、MEDDPICC
-│   ├── deal-plays.md                 九个判断动作：拆陈述、定约束来源、找解耦入口等
-│   ├── reasoning-playbook.md         切题与议题树、假设来源、量化、红队、停止条件
-│   ├── writing-the-answer.md         一页纸结构、金字塔、so-what 检验、反模式
-│   ├── research-protocol.md          取证、决策卡、因果检验、迁移条件
-│   ├── partner-and-entry.md          选择权、三方价值、方案边界、机会状态
-│   └── investment-gates.md           分档投入、组织增量、授权与退出
+│   ├── deal-mechanics.md             procurement routes and legal conditions, buying centre, bid-spec boundaries, MEDDPICC
+│   ├── deal-plays.md                 nine reasoning moves: unpack a quote, classify a constraint, find a decoupled entry, and others
+│   ├── reasoning-playbook.md         issue trees, hypothesis sources, quantification, red team, stopping rules
+│   ├── writing-the-answer.md         one-page structure, pyramid, so-what test, anti-patterns
+│   ├── research-protocol.md          evidence, decision cards, causal tests, transfer conditions
+│   ├── partner-and-entry.md          decision rights, three-party value, scope, opportunity status
+│   └── investment-gates.md           tiered investment, organisational increment, authorisation, exit
 ├── examples/
-│   ├── synthetic-case.md             简短虚构示例，用于安装验证
-│   └── full-walkthrough.md           完整链路示范：从切题到一页纸结论
+│   ├── synthetic-case.md             short fictional example, used for install verification
+│   └── full-walkthrough.md           end-to-end walkthrough with arithmetic
 ├── assets/
-│   └── review-kit.md                 委托、证据账、行动表、会上检验问题
-├── PRIVACY.md                        输入权限、去标识、发布前自查
+│   └── review-kit.md                 commission, evidence ledger, action table, review questions
+├── PRIVACY.md                        input permissions, de-identification, pre-publication checks
 ├── CHANGELOG.md
 └── LICENSE
 ```
 
-## 常见问题
+## FAQ
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Fix |
 |---|---|---|
-| 技能未触发 | 描述文字与实际提问不匹配 | 直接指定名称调用，或调整措辞贴近描述 |
-| 触发后读不到参考文件 | 仅复制了入口文件 | 整个目录一并放置，保留 `references/`、`assets/`、`examples/` |
-| 输出泛化，接近行业报告 | 未提供边界条件或观察单位 | 补充预算、工作包、备选方案，并要求列出证据缺口 |
-| 出现无依据的数字或日期 | 未限定未知项的处理方式 | 明确要求保留未知 |
-| 团队内版本不一致 | 各自手工复制 | 提交 `skills-lock.json`，用 `npx skills install` 还原 |
+| Skill does not trigger | Description does not match how you phrased it | Call it by name, or rephrase closer to the description |
+| Triggers but cannot read references | Only the entry file was copied | Place the whole directory, keeping `references/`, `assets/`, `examples/` |
+| Output is generic, reads like an industry report | No boundary conditions or unit of observation given | Add budget, work package, alternatives, and ask for evidence gaps |
+| Figures or dates appear without basis | Unknowns were not constrained | Instruct it to leave unknowns as unknown |
+| Team members run different versions | Each copied by hand | Commit `skills-lock.json` and restore with `npx skills install` |
 
-## 版本
+## Version
 
-| 版本 | 状态 | 内容 |
+| Version | Status | Contents |
 |---|---|---|
-| v0.1 | 已发布 | 纪律层：证据标签、冻结时点决策卡、三本账、组织门槛、交付否决检查 |
-| v0.2 | 已发布 | 方法层：推理手册与结论写法；含算账的完整链路示范；入口增加深度档位与方法索引 |
-| v0.3 | 已发布 | 新增交易机制：采购路径与法定条件、购买中心角色、控标边界、MEDDPICC 资格判断 |
-| v0.4 | 已发布 | 新增九个判断动作；入口改为强制两轮，第一轮不作交付 |
-| v0.5 | 计划中 | 访谈提纲可打印版；英文 `description` |
+| v0.1 | Released | Discipline: evidence tags, frozen decision cards, three-party accounts, organisation gates, veto checks |
+| v0.2 | Released | Method: reasoning playbook, answer writing, end-to-end walkthrough with arithmetic |
+| v0.3 | Released | Deal mechanics: procurement routes and legal conditions, buying-centre roles, bid-spec boundaries, MEDDPICC |
+| v0.4 | Released | Nine reasoning moves; two mandatory passes, first pass is not a deliverable |
+| v0.5 | Planned | Printable interview guide; broader worked examples |
 
-不计划纳入：实际案例库、行业专用模板、最佳实践清单、任何采集或上传脚本。纳入实际案例后不再具备公开发布条件。
+Not planned: a library of real cases, industry-specific templates, best-practice checklists, or any collection or upload script. Including real cases would make the repository unpublishable.
 
-变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+See [`CHANGELOG.md`](CHANGELOG.md) for details.
 
-## 贡献
+## Contributing
 
-- 提交问题时提供最小虚构复现：使用哪段提示词、预期结果、实际结果。
-- 不在公开议题中提交客户材料、报价、合同，或请求协助脱敏的原文。
-- 本仓库有意保持精简，可由提示词解决的规则不写入技能。
+- Report issues with a minimal fictional reproduction: which prompt, expected result, actual result.
+- Do not post customer material, quotations, contracts, or original documents needing de-identification in public issues.
+- The repository is deliberately small. Rules that a prompt can express do not go into the skill.
 
-## 许可
+## License
 
-[Apache License 2.0](LICENSE)。允许商用、修改与再分发，须保留版权与许可声明，并遵守许可证中的专利与商标条款。
+[Apache License 2.0](LICENSE). Commercial use, modification and redistribution are permitted, provided copyright and licence notices are retained and the patent and trademark clauses are observed.
 
-## 声明
+## Disclaimer
 
-本仓库提供方法与模板，不提供业务结论。示例为虚构材料，不对应任何实际机构、客户或项目。实际执行前需由具备相应权限的业务、技术、采购及专业人员审批；不使用编造的排他指标或竞标保密信息影响采购。资料授权与发布边界见 [`PRIVACY.md`](PRIVACY.md)。
+This repository provides methods and templates, not business conclusions. All examples are fictional and correspond to no actual organisation, customer or project. Actual execution requires approval from business, technical, procurement and other qualified staff with the relevant authority. Fabricated exclusionary criteria or confidential bid information must not be used to influence procurement. See [`PRIVACY.md`](PRIVACY.md) for input permissions and publication boundaries.
