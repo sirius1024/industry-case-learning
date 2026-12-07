@@ -1,5 +1,19 @@
 # 版本记录
 
+## v0.2.1 — 2026-12-07
+
+安装方式改为生态通用做法，README 按主流技能仓库的结构重排。
+
+**改动**
+- 安装改为一条命令 `npx skills add sirius1024/industry-case-learning`，走 Vercel Labs 的
+  `skills` 命令行工具，覆盖 Claude Code、OpenClaw、Codex 等 70 余种 agent。已实测：
+  `-a claude-code` 落到 `.claude/skills/`，`-a openclaw` 落到 `skills/`，并生成
+  `skills-lock.json`。
+- 手动安装改为一张 agent 与目标路径对照表，不再逐个工具写一节。
+- README 结构对齐社区惯例：简述、一条命令安装、手动安装、工作方式、使用、仓库内容、
+  常见问题、版本、贡献、许可、声明。
+- 删除"纪律层／方法层"的自行分层，删除提示词写法说教段落，改为可直接复制的模板。
+
 ## v0.2.0 — 2026-12-07
 
 补方法层。之前只有纪律层（证据分级、决策卡、三本账、组织门槛），能防止乱下结论，

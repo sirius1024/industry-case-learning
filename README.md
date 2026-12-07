@@ -1,29 +1,67 @@
 # industry-case-learning
 
-一套用于企业业务案例复盘与资源决策的 Agent Skill。把"一个成功案例"或"一个销售机会"转成可核查的结论：值不值得投入、以什么角色进入、什么条件下停止。
+企业业务案例复盘与资源决策的 Agent Skill。把一个成功案例或一个销售机会转成可核查的结论：值不值得投入、以什么角色进入、什么条件下停止。
 
-An Agent Skill for post-mortems and investment decisions on enterprise business cases.
+Apache-2.0 · 适用于 Claude Code、OpenClaw、Codex 等 70 余种 agent
 
-内容为通用方法与虚构示例，不含实际业务数据。
+## 安装
 
-> [!NOTE]
-> 本仓库遵循 [Agent Skills](https://agentskills.io) 目录约定，入口为 `SKILL.md`，含 `name` 与 `description` 两段前置元数据。各工具的加载方式不同，安装方法见下。
+一条命令：
 
-## 目录
+```bash
+npx skills add sirius1024/industry-case-learning
+```
 
-- [工作方式](#工作方式)
-- [安装](#安装)
-- [使用](#使用)
-- [仓库内容](#仓库内容)
-- [常见问题](#常见问题)
-- [版本](#版本)
-- [贡献](#贡献)
-- [许可](#许可)
-- [声明](#声明)
+需要 Node.js 22.20 或以上。默认安装到当前项目，加 `-g` 安装到全局：
+
+```bash
+npx skills add sirius1024/industry-case-learning -g
+```
+
+指定 agent：
+
+```bash
+npx skills add sirius1024/industry-case-learning -a claude-code
+npx skills add sirius1024/industry-case-learning -a openclaw
+```
+
+安装后查看与升级：
+
+```bash
+npx skills list
+npx skills update
+```
+
+## 手动安装
+
+无网络环境或不想安装 Node 时，技能就是一个以 `SKILL.md` 为入口的文件夹，复制到对应目录即可。项目内安装只对当前仓库生效，全局安装对本机所有项目生效。
+
+| Agent | 项目内 | 全局 |
+|---|---|---|
+| Claude Code | `.claude/skills/industry-case-learning/` | `~/.claude/skills/industry-case-learning/` |
+| OpenClaw | `skills/industry-case-learning/` | `~/.openclaw/skills/industry-case-learning/` |
+| Codex、Cline、Warp、Zed 等 | `.agents/skills/industry-case-learning/` | `~/.agents/skills/industry-case-learning/` |
+
+以全局安装到 Claude Code 为例：
+
+```bash
+git clone https://github.com/sirius1024/industry-case-learning
+mkdir -p ~/.claude/skills
+cp -R industry-case-learning ~/.claude/skills/
+ls ~/.claude/skills/industry-case-learning/SKILL.md
+```
+
+OpenClaw 也可以用它自带的命令安装：
+
+```bash
+openclaw skills install git:sirius1024/industry-case-learning
+```
+
+复制时必须整个目录。只放置 `SKILL.md` 会缺失 `references/` 下的方法文件，技能仍会加载，但分析流程不完整。
 
 ## 工作方式
 
-技能被激活后按固定顺序推进，不做行业综述，不做成功故事。
+技能被激活后按固定顺序推进，不做行业综述，不写成功故事。
 
 1. **确定要决定的资源**：由谁、在什么时点、在哪些选项之间分配什么。没有取舍的题目退回重写。
 2. **固定观察单位**：一笔预算、一个工作包，还是一个组织。项目总投资不计作供应方收入。
@@ -32,110 +70,7 @@ An Agent Skill for post-mortems and investment decisions on enterprise business 
 5. **从下一次购买倒推**：谁下单、谁改配置、谁定义验收，按同一工作包分别计算客户、伙伴、本方三本账。
 6. **判断可迁移性**：写成"在什么条件下做什么动作、改变了谁的什么选择、本方缺哪个前提、如何有限验证"。
 
-输出为管理摘要加可追溯底稿，四项资源建议分开给：案例传播、下一次机会投入、产品化、组织编制。
-
-## 安装
-
-技能目录必须整体复制，只放置 `SKILL.md` 会丢失 `references/` 下的方法文件。
-
-<details>
-<summary><strong>OpenClaw</strong></summary>
-
-直接从 Git 仓库安装，无需预先克隆：
-
-```bash
-openclaw skills install git:sirius1024/industry-case-learning
-```
-
-检查安装结果：
-
-```bash
-openclaw skills list
-openclaw skills info industry-case-learning
-```
-
-更新时重新安装。`git:` 安装属于非受管技能，`openclaw skills update` 只覆盖 ClawHub 托管的安装：
-
-```bash
-openclaw skills install git:sirius1024/industry-case-learning --force
-```
-
-默认安装到当前智能体工作区的 `skills/` 目录，加 `--global` 安装到共享管理目录。名称冲突时用 `--as <名称>` 覆盖。
-
-参考：[OpenClaw Skills CLI](https://docs.openclaw.ai/cli/skills)
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-先克隆，在克隆目录的上一级执行：
-
-```bash
-gh repo clone sirius1024/industry-case-learning
-```
-
-个人级安装，对本机所有项目生效：
-
-```bash
-mkdir -p ~/.claude/skills
-cp -R industry-case-learning ~/.claude/skills/
-```
-
-项目级安装，跟随目标代码库。在目标项目根目录执行：
-
-```bash
-mkdir -p .claude/skills
-cp -R /path/to/industry-case-learning .claude/skills/
-```
-
-目录名即命令名，调用方式为 `/industry-case-learning`。也可不指定名称，由 Claude 依据 `description` 判断。校验目录：
-
-```bash
-claude plugin validate ~/.claude/skills
-```
-
-支持以符号链接代替复制。
-
-参考：[Extend Claude with skills](https://code.claude.com/docs/zh-CN/skills)
-
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
-
-用户级安装，适用于全部项目。在克隆目录的上一级执行：
-
-```bash
-mkdir -p ~/.codex/skills
-cp -R industry-case-learning ~/.codex/skills/
-```
-
-仓库级安装，跟随目标代码库。在目标项目根目录执行：
-
-```bash
-mkdir -p .agents/skills
-cp -R /path/to/industry-case-learning .agents/skills/
-```
-
-仓库级目录在不同版本中出现过 `.codex/skills/` 与 `.agents/skills/` 两种写法，无法确认时使用用户级。
-
-Codex 先读取 `name` 与 `description`，判定相关后才加载正文，描述文字直接影响触发。
-
-参考：[Codex Skills](https://developers.openai.com/codex/skills)
-
-</details>
-
-<details>
-<summary><strong>其他工具</strong></summary>
-
-- **支持 Agent Skills 标准的工具**：将整个目录放入其技能目录，结构无需修改。
-- **不支持技能机制的对话工具**：将 `SKILL.md` 与所需 `references/` 文件作为附件提供。
-- **会议场景**：使用 `assets/review-kit.md` 中的启动指令与表格。
-
-各工具的加载机制可能变化，安装失败时以对应工具的官方文档为准。
-
-</details>
+输出为管理摘要加可追溯底稿。四项资源建议分开给：案例传播、下一次机会投入、产品化、组织编制。
 
 ## 使用
 
@@ -224,7 +159,7 @@ industry-case-learning/
 | 触发后读不到参考文件 | 仅复制了入口文件 | 整个目录一并放置，保留 `references/`、`assets/`、`examples/` |
 | 输出泛化，接近行业报告 | 未提供边界条件或观察单位 | 补充预算、工作包、备选方案，并要求列出证据缺口 |
 | 出现无依据的数字或日期 | 未限定未知项的处理方式 | 明确要求保留未知 |
-| 团队内版本不一致 | 各自手工复制 | 采用项目级安装，随代码库提交 |
+| 团队内版本不一致 | 各自手工复制 | 提交 `skills-lock.json`，用 `npx skills install` 还原 |
 
 ## 版本
 
