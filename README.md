@@ -38,7 +38,7 @@ npx skills update
 
 ## Manual install
 
-Without network access or Node, a skill is just a folder with `SKILL.md` at its root. Copy the whole directory. Project-level installs apply to one repository; global installs apply to every project on the machine.
+Without Node, or when you would rather place the files yourself, a skill is just a folder with `SKILL.md` at its root. Get a copy by any means: `git clone`, the repository's Download ZIP, or copying from a machine that already has one. Project-level installs apply to one repository; global installs apply to every project on the machine.
 
 | Agent | Project | Global |
 |---|---|---|
@@ -61,7 +61,7 @@ OpenClaw users can also install with its own CLI:
 openclaw skills install git:sirius1024/industry-case-learning
 ```
 
-Copy the entire directory. Placing only `SKILL.md` drops everything under `references/`: the skill still loads, but the analysis procedure is incomplete.
+Placing only `SKILL.md` drops everything under `references/`: the skill still loads, but the procedure described above is incomplete.
 
 ## How it works
 
@@ -76,7 +76,7 @@ Once active, the skill follows a fixed sequence. It does not write industry over
 
 Output is a management summary plus a traceable working file. Four resource recommendations are given separately: case marketing, next opportunity, productization, and standing organization.
 
-Analysis runs in two mandatory passes. The first pass only surfaces blanks and gaps and is not a deliverable. The second runs a red team and must state either a reversal or a reasoned hold. One-pass output is rejected.
+The skill works in two passes: the first surfaces gaps, the second red-teams the conclusion and must either reverse it or say why it holds. Expect the first pass to return questions rather than answers.
 
 ## Usage
 
@@ -86,7 +86,7 @@ Use the bundled fictional example. No real material is involved:
 
 ```text
 Use industry-case-learning with only the fictional material in examples/synthetic-case.md.
-Do not browse the web, do not read files outside that directory, do not contact anyone.
+Do not browse the web, do not read files outside the skill folder, do not contact anyone.
 
 State which files you actually read, then answer:
 1. How far does the evidence go, and which parts are still statements or unknown;
@@ -167,12 +167,6 @@ industry-case-learning/
 | Output is generic, reads like an industry report | No boundary conditions or unit of observation given | Add budget, work package, alternatives, and ask for evidence gaps |
 | Figures or dates appear without basis | Unknowns were not constrained | Instruct it to leave unknowns as unknown |
 | Team members run different versions | Each copied by hand | Commit `skills-lock.json` and restore with `npx skills install` |
-
-## Contributing
-
-- Report issues with a minimal fictional reproduction: which prompt, expected result, actual result.
-- Do not post customer material, quotations, contracts, or original documents needing de-identification in public issues.
-- The repository is deliberately small. Rules that a prompt can express do not go into the skill.
 
 ## License
 
