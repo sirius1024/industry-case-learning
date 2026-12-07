@@ -1,10 +1,10 @@
 # industry-case-learning
 
+English · [简体中文](README.zh-CN.md)
+
 An Agent Skill for reviewing enterprise business cases and deciding where to put resources. It turns a success story or a sales opportunity into a checkable conclusion: whether to invest, in what role to enter, and under what conditions to stop.
 
 Apache-2.0 · Works with Claude Code, OpenClaw, Codex and 70+ other agents
-
-**中文文档:** [README.zh-CN.md](README.zh-CN.md)
 
 > The skill's instructions and reference files are written in Chinese. The prompts below are translated for convenience; the skill reads Chinese prompts best.
 
@@ -133,7 +133,7 @@ Requirements:
 4. State invest or do not invest, and if not, where the resource goes instead.
 ```
 
-More templates, including standing-organization assessment and review-meeting formats, are in `assets/review-kit.md`.
+More templates, including standing-organization assessment and review-meeting formats, are in [the review kit](assets/review-kit.md).
 
 ## Repository contents
 
@@ -182,7 +182,7 @@ industry-case-learning/
 
 Not planned: a library of real cases, industry-specific templates, best-practice checklists, or any collection or upload script. Including real cases would make the repository unpublishable.
 
-See [`CHANGELOG.md`](CHANGELOG.md) for details.
+See the [changelog](CHANGELOG.md) for details.
 
 ## Contributing
 
@@ -196,4 +196,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
 
 ## Disclaimer
 
-This repository provides methods and templates, not business conclusions. All examples are fictional and correspond to no actual organization, customer or project. Actual execution requires approval from business, technical, procurement and other qualified staff with the relevant authority. Fabricated exclusionary criteria or confidential bid information must not be used to influence procurement. See [`PRIVACY.md`](PRIVACY.md) for input permissions and publication boundaries.
+This repository provides methods and templates, not business conclusions. All examples are fictional and correspond to no actual organization, customer or project. Actual execution requires approval from business, technical, procurement and other qualified staff with the relevant authority. Do not use fabricated exclusionary criteria or confidential bid information to influence procurement. See [privacy and publication boundaries](PRIVACY.md).
