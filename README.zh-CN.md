@@ -138,8 +138,6 @@ openclaw skills install git:sirius1024/industry-case-learning
 ```text
 industry-case-learning/
 ├── SKILL.md                          技能入口：深度档位、证据标签、分析流程、否决检查
-├── README.md                          English documentation
-├── README.zh-CN.md                    本文件
 ├── references/
 │   ├── deal-mechanics.md             采购路径与法定条件、购买中心、控标边界、MEDDPICC
 │   ├── deal-plays.md                 九个判断动作：拆陈述、定约束来源、找解耦入口等
@@ -167,20 +165,6 @@ industry-case-learning/
 | 输出泛化，接近行业报告 | 未提供边界条件或观察单位 | 补充预算、工作包、备选方案，并要求列出证据缺口 |
 | 出现无依据的数字或日期 | 未限定未知项的处理方式 | 明确要求保留未知 |
 | 团队内版本不一致 | 各自手工复制 | 提交 `skills-lock.json`，用 `npx skills install` 还原 |
-
-## 版本
-
-| 版本 | 状态 | 内容 |
-|---|---|---|
-| v0.1 | 已发布 | 纪律层：证据标签、冻结时点决策卡、三本账、组织门槛、交付否决检查 |
-| v0.2 | 已发布 | 方法层：推理手册与结论写法；含算账的完整链路示范；入口增加深度档位与方法索引 |
-| v0.3 | 已发布 | 新增交易机制：采购路径与法定条件、购买中心角色、控标边界、MEDDPICC 资格判断 |
-| v0.4 | 已发布 | 新增九个判断动作；入口改为强制两轮，第一轮不作交付 |
-| v0.5 | 计划中 | 访谈提纲可打印版；英文 `description` |
-
-不计划纳入：实际案例库、行业专用模板、最佳实践清单、任何采集或上传脚本。纳入实际案例后不再具备公开发布条件。
-
-变更记录见[版本记录](CHANGELOG.md)。
 
 ## 贡献
 

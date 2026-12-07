@@ -140,8 +140,6 @@ More templates, including standing-organization assessment and review-meeting fo
 ```text
 industry-case-learning/
 ├── SKILL.md                          entry point: depth tiers, evidence tags, procedure, veto checks
-├── README.md                         this file
-├── README.zh-CN.md                   Chinese documentation
 ├── references/
 │   ├── deal-mechanics.md             procurement routes and legal conditions, buying center, bid-spec boundaries, MEDDPICC
 │   ├── deal-plays.md                 nine reasoning moves: unpack a quote, classify a constraint, find a decoupled entry, and others
@@ -169,20 +167,6 @@ industry-case-learning/
 | Output is generic, reads like an industry report | No boundary conditions or unit of observation given | Add budget, work package, alternatives, and ask for evidence gaps |
 | Figures or dates appear without basis | Unknowns were not constrained | Instruct it to leave unknowns as unknown |
 | Team members run different versions | Each copied by hand | Commit `skills-lock.json` and restore with `npx skills install` |
-
-## Version
-
-| Version | Status | Contents |
-|---|---|---|
-| v0.1 | Released | Discipline: evidence tags, frozen decision cards, three-party accounts, organization gates, veto checks |
-| v0.2 | Released | Method: reasoning playbook, answer writing, end-to-end walkthrough with arithmetic |
-| v0.3 | Released | Deal mechanics: procurement routes and legal conditions, buying-center roles, bid-spec boundaries, MEDDPICC |
-| v0.4 | Released | Nine reasoning moves; two mandatory passes, first pass is not a deliverable |
-| v0.5 | Planned | Printable interview guide; broader worked examples |
-
-Not planned: a library of real cases, industry-specific templates, best-practice checklists, or any collection or upload script. Including real cases would make the repository unpublishable.
-
-See the [changelog](CHANGELOG.md) for details.
 
 ## Contributing
 
