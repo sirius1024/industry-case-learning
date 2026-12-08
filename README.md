@@ -2,11 +2,11 @@
 
 English · [简体中文](README.zh-CN.md)
 
-An Agent Skill for reviewing enterprise business cases and deciding where to put resources. It turns a success story or a sales opportunity into a checkable conclusion: whether to invest, in what role to enter, and under what conditions to stop.
+An Agent Skill for learning from enterprise business cases. It reconstructs key decisions, evaluates which practices transfer to a different context, and produces evidence-backed recommendations and actionable validation plans.
 
-Apache-2.0 · Works with Claude Code, OpenClaw, Codex and 70+ other agents
+Apache-2.0 · Install for Claude Code, OpenClaw, Codex, and other supported agents with the skills CLI.
 
-> The skill's instructions and reference files are written in Chinese. The prompts below are translated for convenience; the skill reads Chinese prompts best.
+> Skill instructions and reference notes are written in Chinese. You can request the final report in English or Chinese.
 
 ## Install
 
@@ -65,18 +65,18 @@ Placing only `SKILL.md` drops everything under `references/`: the skill still lo
 
 ## How it works
 
-Once active, the skill follows a fixed sequence. It does not write industry overviews or success stories.
+The analysis connects historical decisions to practical lessons. The scope and references depend on the question: case review, opportunity assessment, productization, or organizational investment.
 
-1. **Name the resource decision.** Who allocates what, at which review point, between which options. A question without a trade-off gets sent back for rewriting.
+1. **Clarify the question.** Identify the historical outcome to explain or the current resource choice to make, without requiring the user to complete a template first.
 2. **Fix the unit of observation.** One budget line, one work package, or one organization. Total project value is never counted as supplier revenue.
 3. **Build an evidence ledger.** Every claim is tagged as record, statement, assumption, unknown or exercise, with source, date and disclosure scope.
 4. **Freeze the decision point.** Use only what was available then; reconstruct alternatives, what was given up, and what was observed afterwards.
 5. **Work back from the next purchase.** Who orders, who changes the configuration, who defines acceptance; then run three separate accounts for customer, partner and own side on the same work package.
-6. **Judge transferability.** Write it as: under what conditions, which action, whose choice it changed, which precondition is missing, and how to verify cheaply.
+6. **Judge transferability.** Identify reusable assets, required conditions, and what needs to change. A validation plan specifies its baseline, acceptance evidence, approver, resource limit, and stop conditions.
 
-Output is a management summary plus a traceable working file. Four resource recommendations are given separately: case marketing, next opportunity, productization, and standing organization.
+Output includes a recommendation, decisive evidence, transfer conditions, and an action plan, with traceable supporting detail. Marketing, opportunity, productization, and staffing decisions are assessed separately when relevant.
 
-The skill works in two passes: the first surfaces gaps, the second red-teams the conclusion and must either reverse it or say why it holds. Expect the first pass to return questions rather than answers.
+The skill develops an initial assessment and then checks its evidence, alternatives, calculations, and execution boundaries within the same task. Keeping a conclusion is as valid as changing it. The deliverable includes a recommendation, the conditions under which it holds, and the next approved or proposed action.
 
 ## Usage
 
@@ -96,7 +96,7 @@ State which files you actually read, then answer:
 Label every conclusion as an exercise. Do not turn it into a real commitment.
 ```
 
-A correct response separates record, statement, assumption, unknown and exercise, and names the evidence gaps. A complete recommendation with no gaps means the skill did not load properly.
+Check that the agent actually read the entry point and relevant references. Its answer should cite the supplied evidence, separate assumptions from observations, and give a bounded recommendation. Missing these behaviors is an output-quality problem; it does not by itself prove a loading failure.
 
 ### Case review
 
@@ -123,13 +123,13 @@ Use industry-case-learning to judge whether an opportunity deserves presales res
 
 Opportunity: [customer, budget, work package]
 Partner situation: [who controls configuration, whether they also work with others]
-Our position: [can supply, can implement, or only making up the numbers]
+Our position: [supplier, implementation partner, or an entry route not yet qualified]
 Known differences: [price, compatibility, delivery capability, each with definitions]
 
 Requirements:
 1. Run three accounts on this one work package only: customer, partner, own side, over the same scope and period;
-2. Leave uncertain figures blank and solve for the critical threshold instead: how much improvement would make the partner switch;
-3. List at least three competing explanations and one observation that distinguishes each;
+2. Keep unknown figures explicit. Use a formula or decision threshold only when the available inputs support it;
+3. Compare plausible explanations and identify evidence that would distinguish them;
 4. State invest or do not invest, and if not, where the resource goes instead.
 ```
 
@@ -139,13 +139,14 @@ More templates, including standing-organization assessment and review-meeting fo
 
 ```text
 industry-case-learning/
-├── SKILL.md                          entry point: depth tiers, evidence tags, procedure, veto checks
+├── SKILL.md                          entry point: scope, evidence, analysis, review, and actions
 ├── references/
 │   ├── deal-mechanics.md             procurement routes and legal conditions, buying center, bid-spec boundaries, MEDDPICC
 │   ├── deal-plays.md                 nine reasoning moves: unpack a quote, classify a constraint, find a decoupled entry, and others
 │   ├── reasoning-playbook.md         issue trees, hypothesis sources, quantification, red team, stopping rules
 │   ├── writing-the-answer.md         one-page structure, pyramid, so-what test, anti-patterns
-│   ├── research-protocol.md          evidence, decision cards, causal tests, transfer conditions
+│   ├── research-protocol.md          evidence, decision cards, causal tests, reusable assets
+│   ├── validation-design.md          baselines, acceptance criteria, resource limits, and decision updates
 │   ├── partner-and-entry.md          decision rights, three-party value, scope, opportunity status
 │   └── investment-gates.md           tiered investment, organizational increment, authorization, exit
 ├── examples/
@@ -160,12 +161,12 @@ industry-case-learning/
 
 ## FAQ
 
-| Symptom | Cause | Fix |
+| Symptom | Possible cause | Fix |
 |---|---|---|
-| Skill does not trigger | Description does not match how you phrased it | Call it by name, or rephrase closer to the description |
-| Triggers but cannot read references | Only the entry file was copied | Place the whole directory, keeping `references/`, `assets/`, `examples/` |
-| Output is generic, reads like an industry report | No boundary conditions or unit of observation given | Add budget, work package, alternatives, and ask for evidence gaps |
-| Figures or dates appear without basis | Unknowns were not constrained | Instruct it to leave unknowns as unknown |
+| Skill does not trigger | Discovery, settings, or description matching | Check the installed skill list and permissions, then invoke it by name |
+| Triggers but cannot read references | Files were omitted or access is restricted | Check the full directory and access to `references/`, `assets/`, and `examples/` |
+| Output is generic, reads like an industry report | The research question or evidence is too broad | Specify the outcome, work package, or decision; ask for decisive evidence and transfer conditions |
+| Figures or dates appear without basis | Unsupported inference in the output | Require a source or calculation; correct the claim or mark it unknown before using it |
 | Team members run different versions | Each copied by hand | Commit `skills-lock.json` and restore with `npx skills install` |
 
 ## License
@@ -174,4 +175,4 @@ industry-case-learning/
 
 ## Disclaimer
 
-This repository provides methods and templates, not business conclusions. All examples are fictional and correspond to no actual organization, customer or project. Actual execution requires approval from business, technical, procurement and other qualified staff with the relevant authority. Do not use fabricated exclusionary criteria or confidential bid information to influence procurement. See [privacy and publication boundaries](PRIVACY.md).
+The skill provides analytical guidance, not execution authority or legal advice. Examples are fictional. Real decisions require verification of evidence, applicable rules, resource availability, and approval by the responsible people. Do not use fabricated exclusionary criteria or confidential bid information to influence procurement. See [privacy and publication boundaries](PRIVACY.md).
