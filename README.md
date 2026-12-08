@@ -29,12 +29,16 @@ npx skills add sirius1024/industry-case-learning -a claude-code
 npx skills add sirius1024/industry-case-learning -a openclaw
 ```
 
-List and update:
+Check what is installed, and update only this skill:
 
 ```bash
 npx skills list
-npx skills update
+npx skills update industry-case-learning
 ```
+
+Add `-g` if you installed globally. Running `npx skills update` without a skill name updates all skills in the selected scope.
+
+The installer lists the agents it supports. That list describes where files can be placed, not a verified native run in every host.
 
 ## Manual install
 
@@ -103,7 +107,7 @@ Check that the agent actually read the entry point and relevant references. Its 
 ```text
 Run a case review with industry-case-learning.
 
-Decision to make: [before the next resource review, decide whether to copy the competitor's approach]
+Question to answer: [which outcome formed how, or which practice might transfer]
 Subject: [which customer, which year, which choice]
 Our position: [prime contractor / subcontractor / equipment vendor / software vendor]
 Unit of observation: [one budget line at one customer, one work package]
@@ -111,9 +115,10 @@ Allowed material: [public sources only, or material I provide with authorization
 
 Requirements:
 1. Reconstruct key decisions as cards: what was known, who decided, which alternatives, what was given up;
-2. Separate record, statement, assumption and unknown; if no counter-evidence exists, state the gap rather than claiming survivorship bias is excluded;
-3. Classify conclusions as transferable, needs a different implementation, or not transferable, each with its preconditions;
-4. Provide a verification plan: role owner, approver, ceiling, acceptance, stop condition.
+2. Separate record, statement, assumption and unknown; label reconstructed options as analysis rather than history;
+3. Identify the reusable assets and the conditions they depend on: interfaces, tests, delivery steps, partner roles, reuse rights;
+4. Classify conclusions as transferable, needs a different implementation, or not transferable, each with its preconditions;
+5. Provide a validation plan: baseline, evidence of acceptance, role owner, approver, resource ceiling, stop condition.
 ```
 
 ### Opportunity assessment
@@ -130,7 +135,8 @@ Requirements:
 1. Run three accounts on this one work package only: customer, partner, own side, over the same scope and period;
 2. Keep unknown figures explicit. Use a formula or decision threshold only when the available inputs support it;
 3. Compare plausible explanations and identify evidence that would distinguish them;
-4. State invest or do not invest, and if not, where the resource goes instead.
+4. State invest or do not invest, and if not, where the resource goes instead;
+5. Give the smallest next step that is reversible, its resource ceiling, and how an inconclusive result will be recorded.
 ```
 
 More templates, including standing-organization assessment and review-meeting formats, are in [the review kit](assets/review-kit.md).

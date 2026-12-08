@@ -27,12 +27,16 @@ npx skills add sirius1024/industry-case-learning -a claude-code
 npx skills add sirius1024/industry-case-learning -a openclaw
 ```
 
-安装后查看与升级：
+查看已装技能，并只升级本技能：
 
 ```bash
 npx skills list
-npx skills update
+npx skills update industry-case-learning
 ```
+
+全局安装时加 `-g`。不带技能名执行 `npx skills update` 会更新所选范围内的全部技能。
+
+安装器列出的是可安装的目标 agent，表示文件可放到哪里，不代表本仓库已在每个宿主中完成原生运行验证。
 
 ## 手动安装
 
@@ -101,7 +105,7 @@ openclaw skills install git:sirius1024/industry-case-learning
 ```text
 用 industry-case-learning 做一次案例复盘。
 
-要决定的事：【下次资源评审前，决定是否照搬对手做法】
+要回答的问题：【某个结果是如何形成的，或哪套做法可能迁移】
 研究对象：【对手在哪个客户、哪一年做的选择】
 本方位置：【总包方／分包方／设备方／软件方】
 观察单位：【某客户的一笔预算、一个工作包】
@@ -109,9 +113,10 @@ openclaw skills install git:sirius1024/industry-case-learning
 
 要求：
 1. 把关键决策还原成卡片：当时知道什么、谁拍板、几个备选、放弃什么；
-2. 分清记录、陈述、假设、未知；找不到反证就写明缺口，不假装已排除幸存者偏差；
-3. 结论分三类：可学、需换实现方式、不应照搬，每条注明前提条件；
-4. 给出验证计划：负责人角色、批准人、上限、验收、停止条件。
+2. 分清记录、陈述、假设、未知；分析者重构的备选要标明，不写成当初真实讨论过；
+3. 提炼可复用资产和它依赖的条件：接口、测试、交付步骤、伙伴分工、成果复用权；
+4. 结论分三类：可学、需换实现方式、不应照搬，每条注明前提条件；
+5. 给出验证计划：基线、验收证据、负责人角色、批准人、资源上限、停止条件。
 ```
 
 ### 机会评估
@@ -128,7 +133,8 @@ openclaw skills install git:sirius1024/industry-case-learning
 1. 只计算该工作包的三本账：客户、伙伴、本方，统一服务范围与期间；
 2. 未知数字保持未知，只有输入足够时才列计算式或决策阈值；
 3. 比较合理的竞争性解释，并说明哪些证据能够区分；
-4. 给出投入或不投入的判断，不投入时说明资源转往何处。
+4. 给出投入或不投入的判断，不投入时说明资源转往何处；
+5. 给出可逆的下一步、资源上限，以及结果不确定时如何记录。
 ```
 
 更多模板见 `assets/review-kit.md`，含组织投入评估与复盘会用法。
